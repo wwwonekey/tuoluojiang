@@ -16,7 +16,6 @@ declare(strict_types=1);
 namespace App\Http\Controller\AdminApi\Chat;
 
 use App\Http\Controller\AdminApi\AuthController;
-use App\Http\Requests\ApiRequest;
 use App\Http\Service\Chat\ChatApplicationsService;
 use App\Http\Service\Chat\ChatHistoryService;
 use App\Http\Service\Chat\ChatRecordService;
@@ -88,9 +87,9 @@ class ChatHistoryController extends AuthController
      * @throws BindingResolutionException
      */
     #[Post('save', '创建历史对话')]
-    public function save(ApiRequest $request)
+    public function save()
     {
-        $data = $request->postMore([
+        $data = $this->request->postMore([
             ['title', ''],
             ['chat_application_id', 0],
             ['is_show', 0],
@@ -117,9 +116,9 @@ class ChatHistoryController extends AuthController
      * @return mixed
      */
     #[Put('update/{id}', '更新历史对话')]
-    public function update(ApiRequest $request, $id)
+    public function update($id)
     {
-        $data = $request->postMore([
+        $data = $this->request->postMore([
             ['title', ''],
             ['top_up', ''],
         ]);
@@ -167,9 +166,9 @@ class ChatHistoryController extends AuthController
      * @return mixed|StreamedResponse
      */
     #[Post('/dialog', '对话')]
-    public function dialog(ApiRequest $request)
+    public function dialog()
     {
-        [$message, $historyId, $chatRecordUuid, $isShow] = $request->postMore([
+        [$message, $historyId, $chatRecordUuid, $isShow] = $this->request->postMore([
             ['message', ''],
             ['history_id', 0],
             ['chat_record_uuid', ''],
