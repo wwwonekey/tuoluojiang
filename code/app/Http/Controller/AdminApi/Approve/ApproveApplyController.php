@@ -151,7 +151,7 @@ class ApproveApplyController extends AuthController implements ResourceControlle
                 return $this->fail(__('common.empty.attr', ['attr' => '审批表单']));
             }
         }
-        $this->service->saveForm($form, $process, $approveId, $apply_id);
+        $this->service->saveForm($form, $process, $approveId, $apply_id,auth('admin')->id());
         return $this->success(__('common.insert.succ'));
     }
 
