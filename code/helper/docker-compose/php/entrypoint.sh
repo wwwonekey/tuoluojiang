@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
 set -e
-
+if [ -f /var/www/storage/laravels.pid ]; then
+    rm /var/www/storage/laravels.pid
+fi
 if [[ ! -z "$@" ]] ; then
     # The container is started to run some one-off command only.
     BOOT_MODE=TASK

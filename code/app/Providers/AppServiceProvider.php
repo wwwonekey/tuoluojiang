@@ -58,5 +58,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot() {}
+    public function boot()
+    {
+        $logPath = storage_path(sprintf('logs/%s/%s/%s', date('Y'), date('m'), date('d')));
+        if (!is_dir($logPath)) {
+            mkdir($logPath, 0755, true);
+        }
+    }
 }
